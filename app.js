@@ -70,8 +70,10 @@ function createProductCard(product, index) {
             <p class="subtitle is-6 product-desc">${product.description || ""}</p>
             <p class="product-price">$${price} <span>ARS</span></p>
             <a href="${waLink}" class="button is-success is-rounded is-small whatsapp-btn" target="_blank" rel="noopener noreferrer">
-              Encargar por WhatsApp
+              <span class="icon is-small"><i class="ph-duotone ph-whatsapp-logo"></i></span>
+              <span>Encargar por WhatsApp</span>
             </a>
+
           </div>
         </div>
       </div>
