@@ -28,71 +28,9 @@
         ✨ Nuestros Squishies ✨
       </h2>
 
-      <!-- Producto 1 -->
-      <div class="card product-card mb-4">
-        <div class="card-content">
-          <div class="media">
-            <div class="media-left">
-              <figure class="image is-96x96 product-img pink-bg">
-                <!-- Reemplazá por <img src="oso-rosa.jpg"> -->
-                <span class="product-placeholder">🐻</span>
-              </figure>
-            </div>
-            <div class="media-content">
-              <p class="title is-5 product-name">Oso Rosa Squishy</p>
-              <p class="subtitle is-6 product-desc">Suave y esponjoso · 8cm</p>
-              <p class="product-price">$2.800 <span>ARS</span></p>
-              <a href="https://wa.me/54911XXXXXXXX?text=Hola!%20Quiero%20el%20Oso%20Rosa%20Squishy" 
-                 class="button is-success is-rounded is-small whatsapp-btn" target="_blank">
-                Encargar por WhatsApp
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Producto 2 -->
-      <div class="card product-card mb-4">
-        <div class="card-content">
-          <div class="media">
-            <div class="media-left">
-              <figure class="image is-96x96 product-img mint-bg">
-                <span class="product-placeholder">🐱</span>
-              </figure>
-            </div>
-            <div class="media-content">
-              <p class="title is-5 product-name">Gatito Mint Squishy</p>
-              <p class="subtitle is-6 product-desc">Antiestrés ultra suave · 7cm</p>
-              <p class="product-price">$3.200 <span>ARS</span></p>
-              <a href="https://wa.me/54911XXXXXXXX?text=Hola!%20Quiero%20el%20Gatito%20Mint%20Squishy" 
-                 class="button is-success is-rounded is-small whatsapp-btn" target="_blank">
-                Encargar por WhatsApp
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Producto 3 -->
-      <div class="card product-card mb-4">
-        <div class="card-content">
-          <div class="media">
-            <div class="media-left">
-              <figure class="image is-96x96 product-img peach-bg">
-                <span class="product-placeholder">🍞</span>
-              </figure>
-            </div>
-            <div class="media-content">
-              <p class="title is-5 product-name">Pan Dulce Squishy</p>
-              <p class="subtitle is-6 product-desc">Esponjoso aroma vainilla · 9cm</p>
-              <p class="product-price">$2.500 <span>ARS</span></p>
-              <a href="https://wa.me/54911XXXXXXXX?text=Hola!%20Quiero%20el%20Pan%20Dulce%20Squishy" 
-                 class="button is-success is-rounded is-small whatsapp-btn" target="_blank">
-                Encargar por WhatsApp
-              </a>
-            </div>
-          </div>
-        </div>
+      <!-- Contenedor dinámico donde app.js inyecta las tarjetas -->
+      <div id="products">
+        <p class="has-text-centered">Cargando squishies...</p>
       </div>
 
       <!-- Footer -->
@@ -103,5 +41,6 @@
     </div>
   </section>
 
+  <script src="app.js"></script>
 </body>
 </html>
