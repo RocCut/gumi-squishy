@@ -4,13 +4,15 @@ const TAB_NAME = "Hoja%201"; // o el nombre de la pestaña, por ejemplo "Product
 const WHATSAPP_NUMBER = "5491155714851"; // tu número sin + ni espacios
 // ===================================
 
-const OPENSHEET_URL = `https://opensheet.elk.sh/1fsRtSU7u3lNKrvfZzLDOWG_QOBkkNtjFAgLaiMEA-B8/Hoja%201`;
+const OPENSHEET_URL = `https://opensheet.elk.sh/${SHEET_ID}/${TAB_NAME}`;
 
 async function loadProducts() {
   const container = document.getElementById("products");
 
   try {
     const response = await fetch(OPENSHEET_URL);
+    if (!response.ok) throw new Error("No se pudo acceder al Sheet");
+
     const products = await response.json();
 
     if (!products || products.length === 0) {
@@ -26,12 +28,13 @@ async function loadProducts() {
 }
 
 function createProductCard(product) {
-  const price = Number(product.price).toLocaleString("es-AR");
+  const rawPrice = String(product.price || "0").replace(/[^\d.,]/g, "");
+  const price = Number(rawPrice).toLocaleString("es-AR");
   const message = encodeURIComponent(product.whatsapp_text || `Hola! Quiero el ${product.name}`);
-  const waLink = `https://wa.me/\( {WHATSAPP_NUMBER}?text= \){message}`;
+  const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
 
   const imageHtml = product.image
-    ? `<img src="\( {product.image}" alt=" \){product.name}">`
+    ? `<img src="${product.image}" alt="${product.name}">`
     : `<span style="font-size:2.5rem">🧸</span>`;
 
   return `
@@ -47,7 +50,7 @@ function createProductCard(product) {
             <p class="title is-5 product-name">${product.name}</p>
             <p class="subtitle is-6 product-desc">${product.description || ""}</p>
             <p class="product-price">$${price} <span>ARS</span></p>
-            <a href="${waLink}" class="button is-success is-rounded is-small whatsapp-btn" target="_blank">
+            <a href="${waLink}" class="button is-success is-rounded is-small whatsapp-btn" target="_blank" rel="noopener noreferrer">
               Encargar por WhatsApp
             </a>
           </div>
