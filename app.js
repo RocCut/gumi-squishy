@@ -33,16 +33,16 @@ function createProductCard(product) {
   const message = encodeURIComponent(product.whatsapp_text || `Hola! Quiero el ${product.name}`);
   const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
 
-  const imageHtml = product.image
+    const imageHtml = product.image
     ? `<img src="${product.image}" alt="${product.name}">`
-    : `<span style="font-size:2.5rem">🧸</span>`;
+    : `<span class="product-placeholder">🧸</span>`;
 
   return `
     <div class="card product-card mb-4">
       <div class="card-content">
         <div class="media">
           <div class="media-left">
-            <figure class="image product-img">
+            <figure class="image is-96x96 product-img pink-bg">
               ${imageHtml}
             </figure>
           </div>
