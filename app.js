@@ -1,0 +1,61 @@
+// ========== CONFIGURACIÓN ==========
+const SHEET_ID = "PEGÁ_AQUÍ_EL_ID_DE_TU_SHEET";
+const TAB_NAME = "1"; // o el nombre de la pestaña, por ejemplo "Productos"
+const WHATSAPP_NUMBER = "54911XXXXXXXX"; // tu número sin + ni espacios
+// ===================================
+
+const OPENSHEET_URL = `https://opensheet.elk.sh/\( {SHEET_ID}/ \){TAB_NAME}`;
+
+async function loadProducts() {
+  const container = document.getElementById("products");
+
+  try {
+    const response = await fetch(OPENSHEET_URL);
+    const products = await response.json();
+
+    if (!products || products.length === 0) {
+      container.innerHTML = `<p class="has-text-centered">No hay productos todavía.</p>`;
+      return;
+    }
+
+    container.innerHTML = products.map(product => createProductCard(product)).join("");
+  } catch (error) {
+    console.error(error);
+    container.innerHTML = `<p class="has-text-centered has-text-danger">Error al cargar los productos.</p>`;
+  }
+}
+
+function createProductCard(product) {
+  const price = Number(product.price).toLocaleString("es-AR");
+  const message = encodeURIComponent(product.whatsapp_text || `Hola! Quiero el ${product.name}`);
+  const waLink = `https://wa.me/\( {WHATSAPP_NUMBER}?text= \){message}`;
+
+  const imageHtml = product.image
+    ? `<img src="\( {product.image}" alt=" \){product.name}">`
+    : `<span style="font-size:2.5rem">🧸</span>`;
+
+  return `
+    <div class="card product-card mb-4">
+      <div class="card-content">
+        <div class="media">
+          <div class="media-left">
+            <figure class="image product-img">
+              ${imageHtml}
+            </figure>
+          </div>
+          <div class="media-content">
+            <p class="title is-5 product-name">${product.name}</p>
+            <p class="subtitle is-6 product-desc">${product.description || ""}</p>
+            <p class="product-price">$${price} <span>ARS</span></p>
+            <a href="${waLink}" class="button is-success is-rounded is-small whatsapp-btn" target="_blank">
+              Encargar por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// Cargar productos
+loadProducts();
