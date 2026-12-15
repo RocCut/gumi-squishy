@@ -1,10 +1,10 @@
 // ========== CONFIGURACIÓN ==========
-const SHEET_ID = "PEGÁ_AQUÍ_EL_ID_DE_TU_SHEET";
-const TAB_NAME = "1"; // o el nombre de la pestaña, por ejemplo "Productos"
-const WHATSAPP_NUMBER = "54911XXXXXXXX"; // tu número sin + ni espacios
+const SHEET_ID = "1fsRtSU7u3lNKrvfZzLDOWG_QOBkkNtjFAgLaiMEA-B8";
+const TAB_NAME = "Hoja%201"; // o el nombre de la pestaña, por ejemplo "Productos"
+const WHATSAPP_NUMBER = "5491155714851"; // tu número sin + ni espacios
 // ===================================
 
-const OPENSHEET_URL = `https://opensheet.elk.sh/\( {SHEET_ID}/ \){TAB_NAME}`;
+const OPENSHEET_URL = `https://opensheet.elk.sh/1fsRtSU7u3lNKrvfZzLDOWG_QOBkkNtjFAgLaiMEA-B8/Hoja%201`;
 
 async function loadProducts() {
   const container = document.getElementById("products");
