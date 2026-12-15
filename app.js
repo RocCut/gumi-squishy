@@ -1,10 +1,25 @@
 // ========== CONFIGURACIÓN ==========
 const SHEET_ID = "1fsRtSU7u3lNKrvfZzLDOWG_QOBkkNtjFAgLaiMEA-B8";
-const TAB_NAME = "Hoja%201"; // o el nombre de la pestaña, por ejemplo "Productos"
-const WHATSAPP_NUMBER = "5491155714851"; // tu número sin + ni espacios
+const TAB_NAME = "Hoja%201";
+const WHATSAPP_NUMBER = "5491155714851";
 // ===================================
 
 const OPENSHEET_URL = `https://opensheet.elk.sh/${SHEET_ID}/${TAB_NAME}`;
+const CARD_COLORS = ["pink-bg", "mint-bg", "peach-bg"];
+
+// Convierte cualquier enlace compartido de Google Drive a enlace directo de imagen
+function formatImageUrl(rawUrl) {
+  if (!rawUrl) return "";
+  const url = rawUrl.trim();
+
+  // Soporta /file/d/ID/view, ?id=ID y /d/ID
+  const driveMatch = url.match(/(?:\/d\/|[?&]id=)([a-zA-Z0-9_-]{20,})/);
+  if (driveMatch && url.includes("drive.google.com")) {
+    return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+  }
+
+  return url;
+}
 
 async function loadProducts() {
   const container = document.getElementById("products");
@@ -20,21 +35,25 @@ async function loadProducts() {
       return;
     }
 
-    container.innerHTML = products.map(product => createProductCard(product)).join("");
+    container.innerHTML = products
+      .map((product, index) => createProductCard(product, index))
+      .join("");
   } catch (error) {
     console.error(error);
     container.innerHTML = `<p class="has-text-centered has-text-danger">Error al cargar los productos.</p>`;
   }
 }
 
-function createProductCard(product) {
+function createProductCard(product, index) {
   const rawPrice = String(product.price || "0").replace(/[^\d.,]/g, "");
   const price = Number(rawPrice).toLocaleString("es-AR");
   const message = encodeURIComponent(product.whatsapp_text || `Hola! Quiero el ${product.name}`);
   const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+  const bgClass = CARD_COLORS[index % CARD_COLORS.length];
 
-    const imageHtml = product.image
-    ? `<img src="${product.image}" alt="${product.name}">`
+  const imgUrl = formatImageUrl(product.image);
+  const imageHtml = imgUrl
+    ? `<img src="${imgUrl}" alt="${product.name}" onerror="this.outerHTML='<span class=\\'product-placeholder\\'>🧸</span>'">`
     : `<span class="product-placeholder">🧸</span>`;
 
   return `
@@ -42,7 +61,7 @@ function createProductCard(product) {
       <div class="card-content">
         <div class="media">
           <div class="media-left">
-            <figure class="image is-96x96 product-img pink-bg">
+            <figure class="image is-96x96 product-img ${bgClass}">
               ${imageHtml}
             </figure>
           </div>
