@@ -1,63 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap');
+
 :root {
   --bg: #FFF9FB;
   --mint: #C8E6D8;
-  --mint-light: #E0F5EE;
-  --pink-soft: #FFE4EC;
+  --mint-light: #E4F6EE;
+  --pink-soft: #FCE8EF;
   --peach: #FFF0E8;
   --pink-brand: #FF9ECD;
-  --pink-price: #FF6B9D;
-  --green-btn: #25D366;
+  --pink-price: #F06292;
+  --green-btn: #25B865;
   --green-accent: #7ED6A0;
-  --text-dark: #2D5A4A;
-  --text-muted: #7A9E8E;
+  --text-dark: #1E463A;
+  --text-muted: #5F7A70;
 }
 
 body {
   background: var(--bg);
+  font-family: 'Nunito', sans-serif;
   min-height: 100vh;
 }
 
 .header-box {
-  background: linear-gradient(180deg, var(--mint) 0%, #E8F7F0 100%);
-  border-radius: 1.5rem;
-  padding: 1.5rem 1rem;
+  background: linear-gradient(180deg, var(--mint) 0%, #E3F5ED 100%);
+  border: 2px solid #B5DCCB;
+  border-radius: 1.75rem;
+  padding: 1.4rem 1rem;
+  box-shadow: 0 6px 16px rgba(126, 214, 160, 0.2);
 }
 
 .logo-circle {
-  width: 52px;
-  height: 52px;
+  width: 54px;
+  height: 54px;
   background: white;
+  border: 2px solid var(--text-dark);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(126, 214, 160, 0.25);
   font-size: 1.6rem;
+}
+
+.logo-icon {
+  font-size: 1.8rem;
+  color: var(--green-accent);
 }
 
 .brand-name {
   color: var(--pink-brand) !important;
-  font-weight: 800;
+  font-weight: 900 !important;
+  -webkit-text-stroke: 1.5px var(--text-dark);
+  text-shadow: 2px 2px 0px var(--text-dark);
+  letter-spacing: 0.5px;
 }
 
 .catalog-tag {
   background: white !important;
   color: var(--text-muted) !important;
-  font-weight: 600;
+  font-weight: 700 !important;
+  border: 1.5px solid #D5EBE1;
 }
 
 .section-title {
   color: var(--text-dark) !important;
+  font-weight: 900 !important;
+}
+
+.title-sparkle {
+  color: var(--pink-price);
+  vertical-align: middle;
 }
 
 .product-card {
-  border-radius: 1.25rem !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05) !important;
-  border: none !important;
+  background-color: #FFF5F8 !important;
+  border: 2px solid #F3DCE4 !important;
+  border-radius: 1.5rem !important;
+  box-shadow: 0 6px 16px rgba(240, 98, 146, 0.08) !important;
+}
+
+.product-card .card-content {
+  padding: 0.95rem !important;
 }
 
 .product-img {
-  border-radius: 1rem;
+  width: 112px !important;
+  height: 112px !important;
+  border-radius: 1.15rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -75,48 +102,61 @@ body {
 .peach-bg { background: var(--peach); }
 
 .product-placeholder {
-  font-size: 2.8rem;
+  font-size: 3.2rem;
 }
 
 .product-name {
   color: var(--text-dark) !important;
-  margin-bottom: 0.2rem !important;
+  font-weight: 800 !important;
+  margin-bottom: 0.15rem !important;
 }
 
 .product-desc {
   color: var(--text-muted) !important;
-  margin-bottom: 0.5rem !important;
+  font-weight: 600 !important;
+  margin-bottom: 0.45rem !important;
 }
 
 .product-price {
   font-size: 1.35rem;
-  font-weight: 800;
+  font-weight: 900;
   color: var(--pink-price);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.65rem;
 }
 
 .product-price span {
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: 0.9rem;
+  font-weight: 800;
 }
 
 .whatsapp-btn {
   background-color: var(--green-btn) !important;
   border-color: var(--green-btn) !important;
-  font-weight: 700;
-  box-shadow: 0 3px 10px rgba(37, 211, 102, 0.3);
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+  box-shadow: 0 3px 10px rgba(37, 184, 101, 0.25);
 }
 
 .whatsapp-btn:hover {
-  background-color: #1ebe57 !important;
-  border-color: #1ebe57 !important;
+  background-color: #1fa358 !important;
+}
+
+.whatsapp-btn .icon i {
+  font-size: 1.1rem;
 }
 
 .footer-box {
   background: linear-gradient(180deg, var(--mint) 0%, #B8DFD0 100%);
   border-radius: 1.25rem;
-  padding: 1.1rem;
-  color: var(--text-dark);
-  font-weight: 600;
-  font-size: 0.95rem;
+  padding: 1rem;
+  color: var(--text-dark) !important;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.footer-box i {
+  font-size: 1.15rem;
+  vertical-align: text-bottom;
 }
