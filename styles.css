@@ -64,6 +64,12 @@ body {
   overflow: hidden;
 }
 
+.product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .pink-bg  { background: var(--pink-soft); }
 .mint-bg  { background: var(--mint-light); }
 .peach-bg { background: var(--peach); }
