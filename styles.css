@@ -1,0 +1,116 @@
+:root {
+  --bg: #FFF9FB;
+  --mint: #C8E6D8;
+  --mint-light: #E0F5EE;
+  --pink-soft: #FFE4EC;
+  --peach: #FFF0E8;
+  --pink-brand: #FF9ECD;
+  --pink-price: #FF6B9D;
+  --green-btn: #25D366;
+  --green-accent: #7ED6A0;
+  --text-dark: #2D5A4A;
+  --text-muted: #7A9E8E;
+}
+
+body {
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+.header-box {
+  background: linear-gradient(180deg, var(--mint) 0%, #E8F7F0 100%);
+  border-radius: 1.5rem;
+  padding: 1.5rem 1rem;
+}
+
+.logo-circle {
+  width: 52px;
+  height: 52px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(126, 214, 160, 0.25);
+  font-size: 1.6rem;
+}
+
+.brand-name {
+  color: var(--pink-brand) !important;
+  font-weight: 800;
+}
+
+.catalog-tag {
+  background: white !important;
+  color: var(--text-muted) !important;
+  font-weight: 600;
+}
+
+.section-title {
+  color: var(--text-dark) !important;
+}
+
+.product-card {
+  border-radius: 1.25rem !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05) !important;
+  border: none !important;
+}
+
+.product-img {
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pink-bg  { background: var(--pink-soft); }
+.mint-bg  { background: var(--mint-light); }
+.peach-bg { background: var(--peach); }
+
+.product-placeholder {
+  font-size: 2.8rem;
+}
+
+.product-name {
+  color: var(--text-dark) !important;
+  margin-bottom: 0.2rem !important;
+}
+
+.product-desc {
+  color: var(--text-muted) !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.product-price {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--pink-price);
+  margin-bottom: 0.75rem;
+}
+
+.product-price span {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.whatsapp-btn {
+  background-color: var(--green-btn) !important;
+  border-color: var(--green-btn) !important;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(37, 211, 102, 0.3);
+}
+
+.whatsapp-btn:hover {
+  background-color: #1ebe57 !important;
+  border-color: #1ebe57 !important;
+}
+
+.footer-box {
+  background: linear-gradient(180deg, var(--mint) 0%, #B8DFD0 100%);
+  border-radius: 1.25rem;
+  padding: 1.1rem;
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
