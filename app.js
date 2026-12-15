@@ -12,7 +12,6 @@ function formatImageUrl(rawUrl) {
   if (!rawUrl) return "";
   const url = rawUrl.trim();
 
-  // Soporta /file/d/ID/view, ?id=ID y /d/ID
   const driveMatch = url.match(/(?:\/d\/|[?&]id=)([a-zA-Z0-9_-]{20,})/);
   if (driveMatch && url.includes("drive.google.com")) {
     return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
@@ -52,9 +51,11 @@ function createProductCard(product, index) {
   const bgClass = CARD_COLORS[index % CARD_COLORS.length];
 
   const imgUrl = formatImageUrl(product.image);
+  const placeholderHtml = `<span class="product-placeholder">🧸</span>`;
+
   const imageHtml = imgUrl
     ? `<img src="${imgUrl}" alt="${product.name}" onerror="this.outerHTML='<span class=\\'product-placeholder\\'>🧸</span>'">`
-    : `<span class="product-placeholder">🧸</span>`;
+    : placeholderHtml;
 
   return `
     <div class="card product-card mb-4">
@@ -70,10 +71,9 @@ function createProductCard(product, index) {
             <p class="subtitle is-6 product-desc">${product.description || ""}</p>
             <p class="product-price">$${price} <span>ARS</span></p>
             <a href="${waLink}" class="button is-success is-rounded is-small whatsapp-btn" target="_blank" rel="noopener noreferrer">
-              <span class="icon is-small"><i class="ph-duotone ph-whatsapp-logo"></i></span>
+              <span class="icon is-small"><i class="ph-bold ph-whatsapp-logo"></i></span>
               <span>Encargar por WhatsApp</span>
             </a>
-
           </div>
         </div>
       </div>
